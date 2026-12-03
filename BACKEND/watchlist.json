@@ -1,0 +1,7 @@
+
+{
+    "198.51.100.25": {
+        "label": "DEMO TEST ENTRY",
+        "reason": "Reserved documentation IP used only to test LogLens watchlist detection. Not a real malicious IP."
+    }
+}

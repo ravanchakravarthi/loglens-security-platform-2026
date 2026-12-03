@@ -1,0 +1,8 @@
+
+192.168.1.10 failed login multiple login attempts
+10.0.0.15 GET /products?id=1 UNION SELECT username FROM users
+172.16.0.5 GET /search?q=<script>alert(1)</script>
+192.168.1.25 port scan detected across multiple ports
+10.0.0.20 normal user login successful
+192.168.1.40 powershell -enc suspicious command execution
+10.0.0.30 normal file access event
