@@ -1,87 +1,67 @@
-# LogLens – Security Intelligence Platform
+# 🛡️ LogLens – Security Intelligence Platform
 
-LogLens is a security intelligence platform designed to analyze system logs, detect potential cyber threats, monitor suspicious IP addresses, and manage security incidents through an interactive dashboard.
+**A Python-based security intelligence platform for log analysis, threat detection, IP intelligence, and incident management.**
 
-## Features
+LogLens is a cybersecurity monitoring platform designed to analyze system logs, identify suspicious activities, detect potential cyber threats, and manage security incidents through an interactive web dashboard.
 
-- Log analysis and threat detection
-- Brute-force attack detection
-- SQL injection detection
-- Cross-Site Scripting (XSS) detection
-- Directory traversal detection
-- IP intelligence and watchlist matching
-- Security alert generation
-- Incident management
-- SQLite database integration
-- Interactive web dashboard
+## 🚀 Key Features
 
-## Technology Stack
+- **Log Analysis:** Analyze system logs to identify suspicious activities.
+- **Brute Force Detection:** Identify repeated failed login attempts.
+- **SQL Injection Detection:** Detect suspicious SQL injection patterns.
+- **XSS Detection:** Identify potential Cross-Site Scripting attempts.
+- **Directory Traversal Detection:** Identify suspicious directory traversal patterns.
+- **IP Intelligence:** Analyze IP addresses and check them against a watchlist.
+- **Security Alerts:** Generate alerts when suspicious activity is detected.
+- **Incident Management:** Track and manage detected security incidents.
+- **Database Integration:** Store logs and security information using SQLite.
+- **Interactive Dashboard:** Monitor security activity through a web interface.
 
-**Backend:** Python, FastAPI
+## 🧰 Technology Stack
 
-**Frontend:** HTML, CSS, JavaScript
+| Component | Technologies |
+|---|---|
+| Backend | Python, FastAPI |
+| Frontend | HTML, CSS, JavaScript |
+| Database | SQLite |
+| API Documentation | FastAPI / Swagger UI |
 
-**Database:** SQLite
-
-## Project Structure
+## 📂 Project Structure
 
 ```text
 LOGLENS/
+│
 ├── BACKEND/
+│   ├── __init__.py
 │   ├── api.py
 │   ├── database.py
 │   ├── detector.py
 │   ├── ip_intelligence.py
 │   ├── main.py
 │   └── watchlist.json
+│
 ├── DATA/
 │   └── sample_logs.txt
+│
 ├── FRONTEND/
 │   ├── index.html
 │   ├── script.js
 │   └── style.css
+│
+├── .gitignore
 ├── requirements.txt
 └── README.md
 ```
 
-## Installation and Execution
+## ⚙️ Installation and Setup
 
-1. Clone the repository:
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/ravanchakravarthi/loglens-security-platform-2026.git
+```
+
+### 2. Navigate to the project directory
+
+```bash
 cd loglens-security-platform-2026
-```
-
-2. Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-3. Start the backend:
-
-```bash
-python -m uvicorn BACKEND.api:app --reload
-```
-
-4. Open another terminal and start the frontend:
-
-```bash
-cd FRONTEND
-python -m http.server 5500
-```
-
-5. Open the dashboard:
-
-http://127.0.0.1:5500/index.html
-
-## API Documentation
-
-After starting the backend, visit:
-
-http://127.0.0.1:8000/docs
-
-## Disclaimer
-
-LogLens is an educational cybersecurity project intended for demonstration and defensive security analysis. Sample logs and watchlist entries are provided for testing purposes.
