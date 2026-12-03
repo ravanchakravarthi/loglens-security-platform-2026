@@ -22,7 +22,7 @@ from .detector import analyze_log
 # ==========================================
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-FRONTEND_DIR = PROJECT_ROOT / "frontend"
+FRONTEND_DIR = PROJECT_ROOT / "FRONTEND"
 
 
 # ==========================================
@@ -171,8 +171,13 @@ def update_incident_endpoint(
 # FRONTEND DASHBOARD
 # ==========================================
 
-app.mount(
-    "/dashboard",
-    StaticFiles(directory=FRONTEND_DIR, html=True),
-    name="dashboard"
-)
+if FRONTEND_DIR.exists():
+
+    app.mount(
+        "/dashboard",
+        StaticFiles(directory=str(FRONTEND_DIR), html=True),
+        name="dashboard"
+    )
+
+else:
+    print(f"WARNING: Frontend directory not found: {FRONTEND_DIR}")
