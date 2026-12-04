@@ -4,9 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LOGLENS | Threat Center</title>
-    <link rel="stylesheet" href="style.css">
 
+    <title>LOGLENS | Threat Center</title>
+
+    <!-- CUSTOM LOGLENS FAVICON -->
+<link rel="icon" type="image/svg+xml" href="/dashboard/favicon.svg">
+    <meta name="theme-color" content="#07120e">
+
+<link rel="stylesheet" href="/dashboard/style.css">
     <style>
         /* ATTACK TYPE DISTRIBUTION */
 
@@ -108,7 +113,6 @@
 
 <body>
 
-<!-- MATRIX DIGITAL RAIN BACKGROUND -->
 <canvas id="matrixRain" aria-hidden="true"></canvas>
 
 <div class="app">
@@ -135,7 +139,6 @@
 
     </aside>
 
-
     <!-- MAIN CONTENT -->
     <main class="main-content">
 
@@ -153,7 +156,6 @@
             </div>
 
         </header>
-
 
         <!-- COMMAND CENTER -->
         <section class="workspace" id="view-command">
@@ -176,7 +178,6 @@
                 <div class="radar">◉</div>
 
             </section>
-
 
             <!-- STATISTICS -->
             <section class="stats-grid">
@@ -207,7 +208,6 @@
 
             </section>
 
-
             <!-- SYSTEM OVERVIEW -->
             <section class="panel">
 
@@ -232,11 +232,9 @@
 
         </section>
 
-
         <!-- THREAT INTELLIGENCE -->
         <section class="workspace" id="view-threat" hidden>
 
-            <!-- LIVE THREAT SCANNER -->
             <section class="panel">
 
                 <div class="panel-heading">
@@ -269,7 +267,6 @@
                 </div>
 
             </section>
-
 
             <!-- IP INVESTIGATION -->
             <section class="panel">
@@ -312,7 +309,6 @@
 
         </section>
 
-
         <!-- ATTACK ANALYTICS -->
         <section class="workspace" id="view-analytics" hidden>
 
@@ -329,8 +325,6 @@
 
                 </div>
 
-
-                <!-- ANALYTICS CARDS -->
                 <div class="analytics-grid">
 
                     <div class="analytics-card">
@@ -355,7 +349,6 @@
 
                 </div>
 
-
                 <!-- SEVERITY DISTRIBUTION -->
                 <div class="analytics-breakdown">
 
@@ -372,7 +365,6 @@
                     </div>
 
                 </div>
-
 
                 <!-- ATTACK TYPE DISTRIBUTION -->
                 <div class="attack-distribution-panel">
@@ -407,7 +399,6 @@
 
         </section>
 
-
         <!-- INCIDENT MANAGEMENT -->
         <section class="workspace" id="view-incidents" hidden>
 
@@ -423,7 +414,6 @@
                     <span class="live-tag">● INCIDENT TRACKER</span>
 
                 </div>
-
 
                 <!-- INCIDENT SUMMARY -->
                 <div class="incident-summary">
@@ -449,7 +439,6 @@
                     </div>
 
                 </div>
-
 
                 <!-- INCIDENT TABLE -->
                 <div class="incident-table-wrapper">
@@ -485,7 +474,6 @@
 
         </section>
 
-
         <!-- LIVE MONITORING -->
         <section class="workspace" id="view-monitoring" hidden>
 
@@ -502,7 +490,6 @@
                     <span class="live-tag">● LIVE FEED</span>
 
                 </div>
-
 
                 <div class="table-wrap">
 
@@ -532,7 +519,6 @@
 
             </section>
 
-
             <!-- SYSTEM LOGS -->
             <section class="panel">
 
@@ -555,7 +541,6 @@
 
         </section>
 
-
         <!-- FOOTER -->
         <footer>
             LOGLENS SECURITY INTELLIGENCE PLATFORM · V2.1
@@ -564,7 +549,6 @@
     </main>
 
 </div>
-
 
 <!-- MATRIX DIGITAL RAIN ANIMATION -->
 <script>
@@ -591,8 +575,6 @@
         "(prefers-reduced-motion: reduce)"
     ).matches;
 
-
-    // RESIZE CANVAS
     function resizeCanvas() {
 
         const ratio = Math.min(
@@ -619,8 +601,6 @@
 
     }
 
-
-    // DRAW MATRIX RAIN
     function draw() {
 
         ctx.fillStyle = "rgba(5, 15, 11, 0.09)";
@@ -652,11 +632,7 @@
             ctx.shadowColor = "#00ff66";
             ctx.shadowBlur = 7;
 
-            ctx.fillText(
-                character,
-                x,
-                y
-            );
+            ctx.fillText(character, x, y);
 
             ctx.shadowBlur = 0;
 
@@ -675,47 +651,34 @@
 
     }
 
-
-    // INITIALIZE
     resizeCanvas();
 
     if (!reducedMotion) {
         draw();
     }
 
+    window.addEventListener("resize", resizeCanvas);
 
-    // HANDLE WINDOW RESIZE
-    window.addEventListener(
-        "resize",
-        resizeCanvas
-    );
+    document.addEventListener("visibilitychange", () => {
 
+        if (document.hidden) {
 
-    // PAUSE WHEN TAB IS NOT VISIBLE
-    document.addEventListener(
-        "visibilitychange",
-        () => {
+            cancelAnimationFrame(animationId);
+            animationId = null;
 
-            if (document.hidden) {
+        } else if (!reducedMotion && animationId === null) {
 
-                cancelAnimationFrame(animationId);
-                animationId = null;
-
-            } else if (!reducedMotion && animationId === null) {
-
-                draw();
-
-            }
+            draw();
 
         }
-    );
+
+    });
 
 })();
 </script>
 
-
 <!-- EXISTING LOGLENS JAVASCRIPT -->
-<script src="script.js"></script>
+<script src="/dashboard/script.js"></script>
 
 </body>
 </html>
