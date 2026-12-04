@@ -6,260 +6,716 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LOGLENS | Threat Center</title>
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* ATTACK TYPE DISTRIBUTION */
+
+        .attack-type-chart {
+            display: grid;
+            gap: 22px;
+            margin-top: 22px;
+        }
+
+        .attack-type-row {
+            display: grid;
+            gap: 9px;
+        }
+
+        .attack-type-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #dce8f8;
+            font-size: 13px;
+        }
+
+        .attack-type-info strong {
+            color: #39e68c;
+            font-size: 15px;
+        }
+
+        .attack-type-track {
+            height: 9px;
+            width: 100%;
+            overflow: hidden;
+            background: #183326;
+            border-radius: 20px;
+        }
+
+        .attack-type-fill {
+            height: 100%;
+            min-width: 0;
+            background: linear-gradient(90deg, #087c43, #39e68c);
+            border-radius: 20px;
+            transition: width 0.5s ease;
+        }
+
+        .attack-type-row small {
+            color: #83a994;
+            font-size: 11px;
+        }
+
+        .analytics-empty {
+            color: #8495aa;
+            font-size: 13px;
+            padding: 15px 0;
+        }
+
+        .attack-distribution-panel {
+            margin-top: 24px;
+            padding: 22px;
+            border: 1px solid rgba(57, 230, 140, 0.18);
+            border-radius: 12px;
+            background: rgba(9, 25, 16, 0.75);
+        }
+
+        .attack-distribution-panel h3 {
+            margin: 0;
+            color: #e3f8ec;
+            font-size: 15px;
+        }
+
+        .attack-distribution-description {
+            color: #83a994;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        /* MATRIX RAIN BACKGROUND */
+
+        #matrixRain {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.30;
+        }
+
+        .app {
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #matrixRain {
+                display: none;
+            }
+        }
+    </style>
 </head>
+
 <body>
+
+<!-- MATRIX DIGITAL RAIN BACKGROUND -->
+<canvas id="matrixRain" aria-hidden="true"></canvas>
 
 <div class="app">
 
+    <!-- SIDEBAR -->
     <aside class="sidebar">
+
         <div class="logo">LOG<span>LENS</span></div>
+
         <p class="system-label">SECURITY OPERATIONS</p>
 
         <nav>
-            <a class="active" href="#">◈ Command Center</a>
-            <a href="#">⌁ Threat Intelligence</a>
-            <a href="#">▦ Attack Analytics</a>
-            <a href="#">⚑ Incident Management</a>
-            <a href="#">◉ Live Monitoring</a>
+            <a class="active" href="#" data-view="command">◈ Command Center</a>
+            <a href="#" data-view="threat">⌁ Threat Intelligence</a>
+            <a href="#" data-view="analytics">▦ Attack Analytics</a>
+            <a href="#" data-view="incidents">⚑ Incident Management</a>
+            <a href="#" data-view="monitoring">◉ Live Monitoring</a>
         </nav>
 
         <div class="sidebar-bottom">
             <span class="status-dot"></span>
             SYSTEM INITIALIZED
         </div>
+
     </aside>
 
+
+    <!-- MAIN CONTENT -->
     <main class="main-content">
 
+        <!-- TOPBAR -->
         <header class="topbar">
+
             <div>
-                <p class="eyebrow">SECURITY / OVERVIEW</p>
-                <h1>Command Center</h1>
+                <p class="eyebrow" id="pageEyebrow">SECURITY / OVERVIEW</p>
+                <h1 id="pageTitle">Command Center</h1>
             </div>
+
             <div class="system-status">
                 <span class="status-dot"></span>
                 SYSTEM ONLINE
             </div>
+
         </header>
 
-        <section class="welcome">
-            <div>
-                <p class="eyebrow">THREAT MONITORING SYSTEM</p>
-                <h2>Security Intelligence <span>Dashboard</span></h2>
-                <p>Monitor threats. Analyze attacks. Protect infrastructure.</p>
-            </div>
-            <div class="radar">◉</div>
-        </section>
 
-        <section class="stats-grid">
-            <div class="stat-card">
-                <p>TOTAL LOGS</p>
-                <h2 id="totalLogs">--</h2>
-                <small>Events collected</small>
-            </div>
+        <!-- COMMAND CENTER -->
+        <section class="workspace" id="view-command">
 
-            <div class="stat-card">
-                <p>TOTAL ALERTS</p>
-                <h2 id="totalAlerts">--</h2>
-                <small>Security detections</small>
-            </div>
+            <section class="welcome">
 
-            <div class="stat-card danger">
-                <p>HIGH SEVERITY</p>
-                <h2 id="highRisk">--</h2>
-                <small>Critical attention</small>
-            </div>
-
-            <div class="stat-card warning">
-                <p>MEDIUM SEVERITY</p>
-                <h2 id="mediumRisk">--</h2>
-                <small>Under observation</small>
-            </div>
-        </section>
-
-        <section class="panel">
-            <div class="panel-heading">
                 <div>
-                    <p class="eyebrow">REAL-TIME DETECTION</p>
-                    <h2>Security Alerts</h2>
-                </div>
-                <span class="live-tag">● LIVE FEED</span>
-            </div>
+                    <p class="eyebrow">THREAT MONITORING SYSTEM</p>
 
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>IP ADDRESS</th>
-                            <th>THREAT TYPE</th>
-                            <th>SEVERITY</th>
-                            <th>DESCRIPTION</th>
-                            <th>TIME</th>
-                        </tr>
-                    </thead>
-                    <tbody id="alertsTable">
-                        <tr><td colspan="5">Waiting for security data...</td></tr>
-                    </tbody>
-                </table>
-            </div>
+                    <h2>
+                        Security Intelligence
+                        <span>Dashboard</span>
+                    </h2>
+
+                    <p>
+                        Monitor threats. Analyze attacks. Protect infrastructure.
+                    </p>
+                </div>
+
+                <div class="radar">◉</div>
+
+            </section>
+
+
+            <!-- STATISTICS -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <p>TOTAL LOGS</p>
+                    <h2 id="totalLogs">--</h2>
+                    <small>Events collected</small>
+                </div>
+
+                <div class="stat-card">
+                    <p>TOTAL ALERTS</p>
+                    <h2 id="totalAlerts">--</h2>
+                    <small>Security detections</small>
+                </div>
+
+                <div class="stat-card danger">
+                    <p>HIGH SEVERITY</p>
+                    <h2 id="highRisk">--</h2>
+                    <small>Critical attention</small>
+                </div>
+
+                <div class="stat-card warning">
+                    <p>MEDIUM SEVERITY</p>
+                    <h2 id="mediumRisk">--</h2>
+                    <small>Under observation</small>
+                </div>
+
+            </section>
+
+
+            <!-- SYSTEM OVERVIEW -->
+            <section class="panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <p class="eyebrow">SYSTEM OVERVIEW</p>
+                        <h2>Command Center Status</h2>
+                    </div>
+
+                    <span class="live-tag">● CONNECTED</span>
+
+                </div>
+
+                <p class="scanner-description">
+                    LogLens security intelligence services are online.
+                    Use the navigation menu to investigate threats,
+                    analyze attacks, manage incidents and monitor events.
+                </p>
+
+            </section>
+
         </section>
 
-        <section class="panel">
-            <div class="panel-heading">
-                <div>
-                    <p class="eyebrow">EVENT INTELLIGENCE</p>
-                    <h2>Recent System Logs</h2>
-                </div>
-            </div>
 
-            <div id="logsList" class="logs-list">
-                Waiting for system logs...
-            </div>
+        <!-- THREAT INTELLIGENCE -->
+        <section class="workspace" id="view-threat" hidden>
+
+            <!-- LIVE THREAT SCANNER -->
+            <section class="panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <p class="eyebrow">THREAT INTELLIGENCE</p>
+                        <h2>Live Threat Scanner</h2>
+                    </div>
+
+                    <span class="live-tag">● READY</span>
+
+                </div>
+
+                <p class="scanner-description">
+                    Submit a security event for immediate threat analysis.
+                </p>
+
+                <textarea
+                    id="logInput"
+                    placeholder="Example: 192.168.1.10 failed login multiple login attempts"
+                    rows="4"
+                ></textarea>
+
+                <button id="analyzeButton" onclick="analyzeLog()">
+                    ANALYZE SECURITY EVENT
+                </button>
+
+                <div id="analysisResult">
+                    Awaiting security event...
+                </div>
+
+            </section>
+
+
+            <!-- IP INVESTIGATION -->
+            <section class="panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <p class="eyebrow">INTELLIGENCE MODULE</p>
+                        <h2>IP Investigation</h2>
+                    </div>
+
+                    <span class="live-tag">● IP INTELLIGENCE</span>
+
+                </div>
+
+                <p class="scanner-description">
+                    Investigate IPv4 addresses using LogLens IP
+                    classification and local suspicious IP watchlist.
+                </p>
+
+                <textarea
+                    id="ipInput"
+                    rows="1"
+                    placeholder="Enter IPv4 address (Example: 198.51.100.25)"
+                    style="min-height:50px;"
+                ></textarea>
+
+                <button
+                    id="ipLookupButton"
+                    onclick="lookupIP()"
+                >
+                    INVESTIGATE IP ADDRESS
+                </button>
+
+                <div id="ipResult">
+                    Awaiting IP investigation...
+                </div>
+
+            </section>
+
         </section>
 
 
-<section class="panel scanner-panel">
-    <div class="panel-heading">
-        <div>
-            <p class="eyebrow">THREAT ANALYSIS ENGINE</p>
-            <h2>Live Threat Scanner</h2>
-        </div>
-        <span class="live-tag">● READY</span>
-    </div>
+        <!-- ATTACK ANALYTICS -->
+        <section class="workspace" id="view-analytics" hidden>
 
-    <p class="scanner-description">
-        Submit a security event for immediate threat analysis.
-    </p>
+            <section class="panel analytics-panel">
 
-    <textarea
-        id="logInput"
-        placeholder="Example: 192.168.1.10 failed login multiple login attempts"
-        rows="4"
-    ></textarea>
+                <div class="panel-heading">
 
-    <button id="analyzeButton" onclick="analyzeLog()">
-        ANALYZE SECURITY EVENT
-    </button>
+                    <div>
+                        <p class="eyebrow">SECURITY INTELLIGENCE</p>
+                        <h2>Attack Analytics</h2>
+                    </div>
 
-    <div id="analysisResult">
-        Awaiting security event...
-    </div>
-</section>
+                    <span class="live-tag">● ANALYTICS</span>
+
+                </div>
 
 
-<section class="panel analytics-panel">
+                <!-- ANALYTICS CARDS -->
+                <div class="analytics-grid">
 
-    <div class="panel-heading">
-        <div>
-            <p class="eyebrow">SECURITY INTELLIGENCE</p>
-            <h2>Threat Analytics</h2>
-        </div>
-        <span class="live-tag">● ANALYTICS</span>
-    </div>
+                    <div class="analytics-card">
+                        <span>Total Security Events</span>
+                        <h2 id="analyticsLogs">0</h2>
+                    </div>
 
-    <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <span>Detected Threats</span>
+                        <h2 id="analyticsThreats">0</h2>
+                    </div>
 
-        <div class="analytics-card">
-            <span>Total Security Events</span>
-            <h2 id="analyticsLogs">0</h2>
-        </div>
+                    <div class="analytics-card high-card">
+                        <span>High Risk Events</span>
+                        <h2 id="analyticsHigh">0</h2>
+                    </div>
 
-        <div class="analytics-card">
-            <span>Detected Threats</span>
-            <h2 id="analyticsThreats">0</h2>
-        </div>
+                    <div class="analytics-card medium-card">
+                        <span>Medium Risk Events</span>
+                        <h2 id="analyticsMedium">0</h2>
+                    </div>
 
-        <div class="analytics-card high-card">
-            <span>High Risk Events</span>
-            <h2 id="analyticsHigh">0</h2>
-        </div>
+                </div>
 
-        <div class="analytics-card medium-card">
-            <span>Medium Risk Events</span>
-            <h2 id="analyticsMedium">0</h2>
-        </div>
 
-    </div>
+                <!-- SEVERITY DISTRIBUTION -->
+                <div class="analytics-breakdown">
 
-    <div class="analytics-breakdown">
-        <h3>Threat Severity Distribution</h3>
+                    <h3>Threat Severity Distribution</h3>
 
-        <div class="severity-bar">
-            <div id="highBar" class="high-bar"></div>
-            <div id="mediumBar" class="medium-bar"></div>
-        </div>
+                    <div class="severity-bar">
+                        <div id="highBar" class="high-bar"></div>
+                        <div id="mediumBar" class="medium-bar"></div>
+                    </div>
 
-        <div class="severity-legend">
-            <span>● High Risk</span>
-            <span>● Medium Risk</span>
-        </div>
-    </div>
+                    <div class="severity-legend">
+                        <span>● High Risk</span>
+                        <span>● Medium Risk</span>
+                    </div>
 
-</section>
+                </div>
 
-<!-- INCIDENT MANAGEMENT -->
-<section class="panel incident-panel">
 
-    <div class="panel-heading">
-        <div>
-            <p class="eyebrow">SECURITY OPERATIONS CENTER</p>
-            <h2>Incident Management</h2>
-        </div>
-        <span class="live-tag">● INCIDENT TRACKER</span>
-    </div>
+                <!-- ATTACK TYPE DISTRIBUTION -->
+                <div class="attack-distribution-panel">
 
-    <div class="incident-summary">
-        <div class="incident-stat">
-            <span>Total Incidents</span>
-            <h3 id="incidentTotal">0</h3>
-        </div>
+                    <div class="panel-heading">
 
-        <div class="incident-stat">
-            <span>Open Incidents</span>
-            <h3 id="incidentOpen">0</h3>
-        </div>
+                        <div>
+                            <p class="eyebrow">THREAT BREAKDOWN</p>
+                            <h2>Attack Type Distribution</h2>
+                        </div>
 
-        <div class="incident-stat">
-            <span>Investigating</span>
-            <h3 id="incidentInvestigating">0</h3>
-        </div>
+                        <span class="live-tag">● LIVE DATA</span>
 
-        <div class="incident-stat">
-            <span>Resolved</span>
-            <h3 id="incidentResolved">0</h3>
-        </div>
-    </div>
+                    </div>
 
-    <div class="incident-table-wrapper">
-        <table class="incident-table">
-            <thead>
-                <tr>
-                    <th>INCIDENT ID</th>
-                    <th>ATTACK TYPE</th>
-                    <th>IP ADDRESS</th>
-                    <th>SEVERITY</th>
-                    <th>STATUS</th>
-                    <th>ACTION</th>
-                </tr>
-            </thead>
+                    <p class="attack-distribution-description">
+                        Distribution of attack categories from the alert records
+                        currently returned by the LogLens API.
+                    </p>
 
-            <tbody id="incidentsTable">
-                <tr>
-                    <td colspan="6">Loading incidents...</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
+                    <div id="attackTypeChart" class="attack-type-chart">
 
-    <div id="incidentMessage"></div>
+                        <p class="analytics-empty">
+                            Loading attack distribution...
+                        </p>
 
-</section>
-<footer>LOGLENS SECURITY INTELLIGENCE PLATFORM · V2.1</footer>
+                    </div>
 
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- INCIDENT MANAGEMENT -->
+        <section class="workspace" id="view-incidents" hidden>
+
+            <section class="panel incident-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <p class="eyebrow">SECURITY OPERATIONS CENTER</p>
+                        <h2>Incident Management</h2>
+                    </div>
+
+                    <span class="live-tag">● INCIDENT TRACKER</span>
+
+                </div>
+
+
+                <!-- INCIDENT SUMMARY -->
+                <div class="incident-summary">
+
+                    <div class="incident-stat">
+                        <span>Total Incidents</span>
+                        <h3 id="incidentTotal">0</h3>
+                    </div>
+
+                    <div class="incident-stat">
+                        <span>Open Incidents</span>
+                        <h3 id="incidentOpen">0</h3>
+                    </div>
+
+                    <div class="incident-stat">
+                        <span>Investigating</span>
+                        <h3 id="incidentInvestigating">0</h3>
+                    </div>
+
+                    <div class="incident-stat">
+                        <span>Resolved</span>
+                        <h3 id="incidentResolved">0</h3>
+                    </div>
+
+                </div>
+
+
+                <!-- INCIDENT TABLE -->
+                <div class="incident-table-wrapper">
+
+                    <table class="incident-table">
+
+                        <thead>
+                            <tr>
+                                <th>INCIDENT ID</th>
+                                <th>ATTACK TYPE</th>
+                                <th>IP ADDRESS</th>
+                                <th>SEVERITY</th>
+                                <th>STATUS</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="incidentsTable">
+
+                            <tr>
+                                <td colspan="6">Loading incidents...</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div id="incidentMessage"></div>
+
+            </section>
+
+        </section>
+
+
+        <!-- LIVE MONITORING -->
+        <section class="workspace" id="view-monitoring" hidden>
+
+            <!-- SECURITY ALERTS -->
+            <section class="panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <p class="eyebrow">REAL-TIME DETECTION</p>
+                        <h2>Security Alerts</h2>
+                    </div>
+
+                    <span class="live-tag">● LIVE FEED</span>
+
+                </div>
+
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>IP ADDRESS</th>
+                                <th>THREAT TYPE</th>
+                                <th>SEVERITY</th>
+                                <th>DESCRIPTION</th>
+                                <th>TIME</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="alertsTable">
+
+                            <tr>
+                                <td colspan="5">Waiting for security data...</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- SYSTEM LOGS -->
+            <section class="panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <p class="eyebrow">EVENT INTELLIGENCE</p>
+                        <h2>System Logs</h2>
+                    </div>
+
+                    <span class="live-tag">● EVENT FEED</span>
+
+                </div>
+
+                <div id="logsList" class="logs-list">
+                    Waiting for system logs...
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            LOGLENS SECURITY INTELLIGENCE PLATFORM · V2.1
+        </footer>
 
     </main>
+
 </div>
 
+
+<!-- MATRIX DIGITAL RAIN ANIMATION -->
+<script>
+(() => {
+
+    const canvas = document.getElementById("matrixRain");
+
+    if (!canvas) return;
+
+    const ctx = canvas.getContext("2d");
+
+    if (!ctx) return;
+
+    const characters =
+        "01アイウエオカキクケコサシスセソタチツテトABCDEFGHIJKLMNOPQRSTUVWXYZ#$%&";
+
+    const fontSize = 15;
+
+    let columns = 0;
+    let drops = [];
+    let animationId = null;
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+
+    // RESIZE CANVAS
+    function resizeCanvas() {
+
+        const ratio = Math.min(
+            window.devicePixelRatio || 1,
+            2
+        );
+
+        canvas.width = window.innerWidth * ratio;
+        canvas.height = window.innerHeight * ratio;
+
+        canvas.style.width = window.innerWidth + "px";
+        canvas.style.height = window.innerHeight + "px";
+
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+        columns = Math.ceil(
+            window.innerWidth / fontSize
+        );
+
+        drops = Array.from(
+            { length: columns },
+            () => Math.random() * -100
+        );
+
+    }
+
+
+    // DRAW MATRIX RAIN
+    function draw() {
+
+        ctx.fillStyle = "rgba(5, 15, 11, 0.09)";
+
+        ctx.fillRect(
+            0,
+            0,
+            window.innerWidth,
+            window.innerHeight
+        );
+
+        ctx.font = fontSize + "px monospace";
+
+        for (let i = 0; i < drops.length; i++) {
+
+            const character = characters[
+                Math.floor(
+                    Math.random() * characters.length
+                )
+            ];
+
+            const x = i * fontSize;
+            const y = drops[i] * fontSize;
+
+            ctx.fillStyle = Math.random() > 0.97
+                ? "#b8ffd5"
+                : "#20e879";
+
+            ctx.shadowColor = "#00ff66";
+            ctx.shadowBlur = 7;
+
+            ctx.fillText(
+                character,
+                x,
+                y
+            );
+
+            ctx.shadowBlur = 0;
+
+            if (
+                y > window.innerHeight &&
+                Math.random() > 0.975
+            ) {
+                drops[i] = 0;
+            }
+
+            drops[i] += 0.35;
+
+        }
+
+        animationId = requestAnimationFrame(draw);
+
+    }
+
+
+    // INITIALIZE
+    resizeCanvas();
+
+    if (!reducedMotion) {
+        draw();
+    }
+
+
+    // HANDLE WINDOW RESIZE
+    window.addEventListener(
+        "resize",
+        resizeCanvas
+    );
+
+
+    // PAUSE WHEN TAB IS NOT VISIBLE
+    document.addEventListener(
+        "visibilitychange",
+        () => {
+
+            if (document.hidden) {
+
+                cancelAnimationFrame(animationId);
+                animationId = null;
+
+            } else if (!reducedMotion && animationId === null) {
+
+                draw();
+
+            }
+
+        }
+    );
+
+})();
+</script>
+
+
+<!-- EXISTING LOGLENS JAVASCRIPT -->
 <script src="script.js"></script>
+
 </body>
 </html>

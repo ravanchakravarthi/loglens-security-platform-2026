@@ -15,30 +15,21 @@ from .database import (
 )
 
 from .detector import analyze_log
+from .ip_intelligence import analyze_ip
 
 
 # ==========================================
-# PROJECT CONFIGURATION
+# LOGLENS - SECURITY INTELLIGENCE API
 # ==========================================
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 FRONTEND_DIR = PROJECT_ROOT / "FRONTEND"
-
-
-# ==========================================
-# CREATE FASTAPI APPLICATION
-# ==========================================
 
 app = FastAPI(
     title="LogLens Security Intelligence API",
     description="Futuristic Threat Monitoring Platform",
     version="2.0.0"
 )
-
-
-# ==========================================
-# CORS CONFIGURATION
-# ==========================================
 
 app.add_middleware(
     CORSMiddleware,
@@ -72,7 +63,7 @@ class IncidentUpdate(BaseModel):
 
 
 # ==========================================
-# HOME API
+# API ROUTES
 # ==========================================
 
 @app.get("/api")
@@ -84,27 +75,15 @@ def home():
     }
 
 
-# ==========================================
-# DASHBOARD STATISTICS
-# ==========================================
-
 @app.get("/stats")
 def stats():
     return get_stats()
 
 
-# ==========================================
-# SECURITY ALERTS
-# ==========================================
-
 @app.get("/alerts")
 def alerts():
     return get_alerts()
 
-
-# ==========================================
-# SYSTEM LOGS
-# ==========================================
 
 @app.get("/logs")
 def logs():
@@ -125,6 +104,15 @@ def analyze(data: LogInput):
         )
 
     return analyze_log(data.log_message)
+
+
+# ==========================================
+# IP INTELLIGENCE
+# ==========================================
+
+@app.get("/ip-intelligence/{ip_address}")
+def ip_intelligence_endpoint(ip_address: str):
+    return analyze_ip(ip_address)
 
 
 # ==========================================
@@ -175,9 +163,14 @@ if FRONTEND_DIR.exists():
 
     app.mount(
         "/dashboard",
-        StaticFiles(directory=str(FRONTEND_DIR), html=True),
+        StaticFiles(
+            directory=str(FRONTEND_DIR),
+            html=True
+        ),
         name="dashboard"
     )
 
 else:
-    print(f"WARNING: Frontend directory not found: {FRONTEND_DIR}")
+    print(
+        f"WARNING: Frontend directory not found: {FRONTEND_DIR}"
+    )
